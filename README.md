@@ -3,7 +3,7 @@
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=victorbk&label=Profile%20views&color=0e75b6&style=flat" alt="victorbk" /> </p>
 
-- 🔭 I’m currently working on **creating a MERN-stack-based e-commerce platform**
+- 🔭 I’m currently working on **a MERN-stack-based e-commerce platform**
 
 - 🌱 I’m currently learning **K8s, CI/CD.**
 
@@ -11,7 +11,7 @@
 
 - 🤝 I’m looking for help with **building small business management solutions software.**
 
-- ⚡ Fun fact **I like to gaze in the sky at night in time to catch a shooting star.**
+- ⚡ Fun fact: **I like to gaze in the sky at night in time to catch a shooting star.**
 
 <h3 align="left">Connect with me:</h3>
 <p align="left">
