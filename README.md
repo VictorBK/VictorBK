@@ -3,7 +3,7 @@
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=victorbk&label=Profile%20views&color=0e75b6&style=flat" alt="victorbk" /> </p>
 
-- 🔭 I’m currently working on **a MERN-stack-based e-commerce platform**
+- 🔭 I’m currently working on **multiple MERN-stack-based projects (e.g. e-commerce, blog, health, agriculture platforms)**
 
 - 🌱 I’m currently learning **K8s, CI/CD.**
 
