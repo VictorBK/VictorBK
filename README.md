@@ -10,7 +10,7 @@
 ![Sectors](https://img.shields.io/badge/sectors%20served-10-8957e5?style=flat)
 ![Live](https://img.shields.io/badge/in%20production-4%20systems-orange?style=flat)
 
-[Linktree](https://linktr.ee/victor_kanyanga) · [Twitter / X](https://twitter.com/McKanyanga) · [Medium](https://medium.com/@victor_brian) · [LeetCode](https://leetcode.com/victor_bk)
+[LinkedIn](https://www.linkedin.com/in/victorkanyanga/) · [Linktree](https://linktr.ee/victor_kanyanga) · [Twitter / X](https://twitter.com/McKanyanga) · [Medium](https://medium.com/@victor_brian) · [LeetCode](https://leetcode.com/victor_bk)
 
 </div>
 
@@ -124,6 +124,6 @@ Systems built for real clients, not tutorials. Most are private, and I can demo 
 
 <div align="center">
 
-**Need a system built for your business?** [Get in touch](https://linktr.ee/victor_kanyanga) 🚀
+**Need a system built for your business?** [Message me on LinkedIn](https://www.linkedin.com/in/victorkanyanga/) or [find me elsewhere](https://linktr.ee/victor_kanyanga) 🚀
 
 </div>
