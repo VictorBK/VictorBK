@@ -1,0 +1,69 @@
+# Generates the profile analytics SVGs in metrics/ from ALL activity,
+# private repositories included.
+# Needs a repository secret METRICS_TOKEN: a classic personal access token
+# with the scopes repo and read:user (Settings > Secrets and variables > Actions).
+name: Profile metrics
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # daily, 06:00 Nairobi time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/metrics.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Overview and contribution calendar
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/overview.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          config_timezone: Africa/Nairobi
+          base: header, activity, community, repositories
+          repositories_affiliations: owner, collaborator, organization_member
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+
+      - name: Languages and lines of code
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/languages.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          config_timezone: Africa/Nairobi
+          base: ""
+          repositories_affiliations: owner, collaborator, organization_member
+          plugin_languages: yes
+          plugin_languages_limit: 8
+          plugin_languages_details: percentage
+          plugin_languages_sections: most-used, recently-used
+          plugin_languages_recent_days: 60
+          plugin_languages_ignored: html, css, scss, blade, dockerfile, makefile, shell
+          plugin_lines: yes
+          plugin_lines_sections: base
+
+      - name: Coding habits
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/habits.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          config_timezone: Africa/Nairobi
+          base: ""
+          plugin_habits: yes
+          plugin_habits_from: 300
+          plugin_habits_days: 30
+          plugin_habits_facts: yes
+          plugin_habits_charts: yes
+          plugin_habits_trim: yes
