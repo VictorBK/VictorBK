@@ -3,12 +3,12 @@
 Private repositories count towards the totals, but no repository name is
 fetched or written. Needs METRICS_TOKEN (classic token: repo, read:user).
 """
-import json
 import os
 import sys
-import urllib.request
 from collections import Counter
 from html import escape
+
+from github_api import graphql
 
 OUTPUT = "metrics/languages.svg"
 LIMIT = 8
@@ -33,23 +33,10 @@ query($after: String) {
 }"""
 
 
-def fetch_page(token, after):
-    request = urllib.request.Request(
-        "https://api.github.com/graphql",
-        data=json.dumps({"query": QUERY, "variables": {"after": after}}).encode(),
-        headers={"Authorization": f"Bearer {token}", "User-Agent": "profile-languages"},
-    )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        body = json.load(response)
-    if body.get("errors"):
-        sys.exit(f"GitHub API error: {body['errors'][0].get('message')}")
-    return body["data"]["viewer"]["repositories"]
-
-
-def collect(token):
+def collect():
     sizes, colors, after = Counter(), {}, None
     while True:
-        page = fetch_page(token, after)
+        page = graphql(QUERY, after=after)["viewer"]["repositories"]
         for repo in page["nodes"]:
             # A committed virtualenv makes pip and friends count as my Python.
             has_virtualenv = any(
@@ -97,10 +84,7 @@ def render(sizes, colors):
 
 
 def main():
-    token = os.environ.get("METRICS_TOKEN")
-    if not token:
-        sys.exit("METRICS_TOKEN is not set")
-    sizes, colors = collect(token)
+    sizes, colors = collect()
     if not sizes:
         sys.exit("No language data returned; keeping the existing chart")
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)

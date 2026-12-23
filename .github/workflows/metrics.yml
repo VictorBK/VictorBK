@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/metrics.yml, scripts/languages.py]
+    paths: [.github/workflows/metrics.yml, "scripts/**"]
 
 permissions:
   contents: write
@@ -27,18 +27,20 @@ jobs:
         with:
           ref: main
 
-      - name: Languages
+      - name: Languages, streaks and yearly totals
         env:
           METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
-        run: python3 scripts/languages.py
-
-      - name: Commit the languages chart
         run: |
-          git add metrics/languages.svg
+          python3 scripts/languages.py
+          python3 scripts/streaks.py
+
+      - name: Commit the charts
+        run: |
+          git add metrics/languages.svg metrics/streaks.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update metrics/languages.svg - [Skip GitHub Action]"
+          git commit -m "Update languages and streaks charts - [Skip GitHub Action]"
           git pull --rebase origin main
           git push origin HEAD:main
 
