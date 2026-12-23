@@ -35,9 +35,7 @@
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/overview.svg" alt="GitHub overview and contribution calendar" width="49%"/>
-<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/languages.svg" alt="Languages and lines of code" width="49%"/>
-
-<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/habits.svg" alt="Coding habits: when and how I commit" width="60%"/>
+<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/languages.svg" alt="Most used languages" width="49%"/>
 
 </div>
 

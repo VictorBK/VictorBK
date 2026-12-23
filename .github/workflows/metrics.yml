@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [.github/workflows/metrics.yml]
+    paths: [.github/workflows/metrics.yml, scripts/languages.py]
 
 permissions:
   contents: write
@@ -23,6 +23,25 @@ jobs:
   metrics:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Languages
+        env:
+          METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: python3 scripts/languages.py
+
+      - name: Commit the languages chart
+        run: |
+          git add metrics/languages.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update metrics/languages.svg - [Skip GitHub Action]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - name: Overview and contribution calendar
         uses: lowlighter/metrics@latest
         with:
@@ -34,36 +53,3 @@ jobs:
           repositories_affiliations: owner, collaborator, organization_member
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-
-      - name: Languages and lines of code
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics/languages.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-          config_timezone: Africa/Nairobi
-          base: ""
-          repositories_affiliations: owner, collaborator, organization_member
-          plugin_languages: yes
-          plugin_languages_limit: 8
-          plugin_languages_details: percentage
-          plugin_languages_sections: most-used, recently-used
-          plugin_languages_recent_days: 60
-          plugin_languages_ignored: html, css, scss, blade, dockerfile, makefile, shell
-          plugin_lines: yes
-          plugin_lines_sections: base
-
-      - name: Coding habits
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics/habits.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          committer_token: ${{ secrets.GITHUB_TOKEN }}
-          config_timezone: Africa/Nairobi
-          base: ""
-          plugin_habits: yes
-          plugin_habits_from: 300
-          plugin_habits_days: 30
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
-          plugin_habits_trim: yes
