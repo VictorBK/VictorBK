@@ -33,9 +33,9 @@
 
 > Most of my work lives in private client repositories. The charts below come from my **full** activity, private repos included.
 
-<img align="left" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/overview.svg" alt="GitHub overview and contribution calendar for the past year" width="43%"/>
-<img align="right" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/languages.svg" alt="Most used languages" width="43%"/>
-<img align="right" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/streaks.svg" alt="All-time streaks and contributions by year" width="43%"/>
+<img align="left" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/overview.svg" alt="GitHub overview and contribution calendar for the past year" width="400"/>
+<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/languages.svg" alt="Most used languages" width="400"/>
+<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/streaks.svg" alt="All-time streaks and contributions by year" width="400"/>
 <br clear="all"/>
 
 <sub>The contributions calendar and the streaks beside it cover the past 12 months only. "All-time activity" goes back to 2022, when I joined GitHub.</sub>
