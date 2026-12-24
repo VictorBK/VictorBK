@@ -44,7 +44,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
-      - name: Overview and contribution calendar
+      - name: Overview
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/overview.svg
@@ -53,5 +53,5 @@ jobs:
           config_timezone: Africa/Nairobi
           base: header, activity, community, repositories
           repositories_affiliations: owner, collaborator, organization_member
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
+          # Count commits, pull requests and issues since joining, not the past year.
+          base_indepth: yes

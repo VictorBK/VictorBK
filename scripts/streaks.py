@@ -24,14 +24,15 @@ query($from: DateTime!, $to: DateTime!) {
 
 def collect(today):
     created = graphql("{ viewer { createdAt } }")["viewer"]["createdAt"]
+    joined = date.fromisoformat(created[:10])
     days = {}
-    for year in range(int(created[:4]), today.year + 1):
+    for year in range(joined.year, today.year + 1):
         data = graphql(QUERY, **{"from": f"{year}-01-01T00:00:00Z", "to": f"{year}-12-31T23:59:59Z"})
         calendar = data["viewer"]["contributionsCollection"]["contributionCalendar"]
         for week in calendar["weeks"]:
             for day in week["contributionDays"]:
                 when = date.fromisoformat(day["date"])
-                if when.year == year:
+                if when.year == year and joined <= when <= today:
                     days[when] = day["contributionCount"]
     return days
 
@@ -70,6 +71,7 @@ def render(days, today):
     for day, count in days.items():
         years[day.year] = years.get(day.year, 0) + count
 
+    total = sum(years.values())
     out = []
     tiles = [
         ("Longest streak", plural(length(best)), f"{fmt(best[0])} – {fmt(best[1])}"),
@@ -82,7 +84,7 @@ def render(days, today):
                    f'<text class="value" x="{x}" y="86">{value}</text>'
                    f'<text class="note" x="{x}" y="105">{note}</text>')
 
-    out.append(f'<text class="head" x="16" y="142">Contributions by year ({sum(years.values()):,} in total)</text>')
+    out.append(f'<text class="head" x="16" y="142">Contributions by year ({total:,} in total, {total / len(days):.1f} a day)</text>')
     slot, base, tall = 448 / len(years), 264, 90
     width = min(40, slot * 0.6)
     peak = max(years.values())
@@ -107,7 +109,7 @@ def render(days, today):
                    f'<path class="bar" d="M194 {y - 10}h{w - r:.1f}q{r:.1f} 0 {r:.1f} {r:.1f}v{12 - 2 * r:.1f}q0 {r:.1f} {-r:.1f} {r:.1f}H194z"/>'
                    f'<text class="strong" x="{194 + w + 8:.1f}" y="{y}">{plural(n)}</text>')
     height = 346 + (len(top) - 1) * 24 + 20
-    label = f"All-time activity: longest streak {plural(length(best))}, {sum(years.values()):,} contributions"
+    label = f"All-time activity: longest streak {plural(length(best))}, {total:,} contributions"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="480" height="{height}" viewBox="0 0 480 {height}" role="img" aria-label="{label}">
 <style>
 text{{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#59636e}}

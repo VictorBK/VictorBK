@@ -5,7 +5,7 @@
 ### I build the software Kenyan businesses run on: ERPs, POS systems and SaaS for regulated industries
 
 [![Profile views](https://komarev.com/ghpvc/?username=victorbk&label=Profile%20views&color=0e75b6&style=flat)](https://github.com/VictorBK)
-![Contributions](https://img.shields.io/badge/contributions%20(past%20year)-2%2C900%2B-0e75b6?style=flat)
+![Contributions](https://img.shields.io/badge/contributions%20(all%20time)-6%2C800%2B-0e75b6?style=flat)
 ![Longest streak](https://img.shields.io/badge/longest%20streak-325%20days-d73a49?style=flat)
 ![Systems](https://img.shields.io/badge/industry%20systems%20built-15%2B-2ea44f?style=flat)
 ![Sectors](https://img.shields.io/badge/sectors%20served-10-8957e5?style=flat)
@@ -33,12 +33,12 @@
 
 > Most of my work lives in private client repositories. The charts below come from my **full** activity, private repos included.
 
-<img align="left" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/overview.svg" alt="GitHub overview and contribution calendar for the past year" width="400"/>
+<img align="right" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/streaks.svg" alt="All-time streaks and contributions by year" width="400"/>
+<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/overview.svg" alt="GitHub overview, all-time activity" width="400"/>
 <img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/languages.svg" alt="Most used languages" width="400"/>
-<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/streaks.svg" alt="All-time streaks and contributions by year" width="400"/>
 <br clear="all"/>
 
-<sub>The contributions calendar and the streaks beside it cover the past 12 months only. "All-time activity" goes back to 2022, when I joined GitHub.</sub>
+<sub>Commits, pull requests, issues, streaks and yearly contributions go back to February 2022, when I joined GitHub. Two things in the overview are recent only: the row of green squares (last two weeks) and "Contributed to". Languages reflect the code in my repositories today.</sub>
 
 ---
 
