@@ -2,7 +2,11 @@
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
+
+ATTEMPTS = 4
 
 
 def graphql(query, **variables):
@@ -14,8 +18,16 @@ def graphql(query, **variables):
         data=json.dumps({"query": query, "variables": variables}).encode(),
         headers={"Authorization": f"Bearer {token}", "User-Agent": "profile-charts"},
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        body = json.load(response)
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                body = json.load(response)
+            break
+        except (urllib.error.URLError, TimeoutError) as error:
+            # Server errors and timeouts usually pass; a rejected token does not.
+            if attempt == ATTEMPTS or getattr(error, "code", 500) < 500:
+                raise
+            time.sleep(5 * attempt)
     if body.get("errors"):
         sys.exit(f"GitHub API error: {body['errors'][0].get('message')}")
     return body["data"]

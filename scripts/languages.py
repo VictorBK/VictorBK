@@ -17,7 +17,7 @@ IGNORED = {"html", "css", "scss", "blade", "dockerfile", "makefile", "shell"}
 QUERY = """
 query($after: String) {
   viewer {
-    repositories(first: 50, after: $after, isFork: false,
+    repositories(first: 25, after: $after, isFork: false,
                  ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]) {
       pageInfo { hasNextPage endCursor }
       nodes {
