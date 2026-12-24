@@ -1,14 +1,18 @@
 """Draw metrics/streaks.svg: all-time streaks and contributions by year.
 
+Also writes the numbers for the README badges, which shields.io reads as JSON.
+
 Counts private contributions, but only daily totals are fetched. A streak is a
 run of days with at least one contribution of any kind.
 """
+import json
 import os
 from datetime import date, datetime, timedelta, timezone
 
 from github_api import graphql
 
 OUTPUT = "metrics/streaks.svg"
+BADGES = "metrics/badge-{}.json"
 TOP = 5
 QUERY = """
 query($from: DateTime!, $to: DateTime!) {
@@ -123,6 +127,17 @@ text{{font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans
 """
 
 
+def badges(days):
+    """Return {name: shields.io endpoint badge}."""
+    longest = max(length(streak) for streak in find_streaks(days))
+    return {
+        "contributions": {"schemaVersion": 1, "label": "contributions (all time)",
+                          "message": f"{sum(days.values()):,}", "color": "0e75b6"},
+        "streak": {"schemaVersion": 1, "label": "longest streak",
+                   "message": plural(longest), "color": "d73a49"},
+    }
+
+
 def main():
     today = datetime.now(timezone.utc).date()
     days = collect(today)
@@ -131,6 +146,10 @@ def main():
     os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
     with open(OUTPUT, "w", encoding="utf-8") as file:
         file.write(render(days, today))
+    for name, badge in badges(days).items():
+        with open(BADGES.format(name), "w", encoding="utf-8") as file:
+            json.dump(badge, file, indent=2)
+            file.write("\n")
 
 
 if __name__ == "__main__":

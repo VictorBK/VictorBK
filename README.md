@@ -5,8 +5,8 @@
 ### I build the software Kenyan businesses run on: ERPs, POS systems and SaaS for regulated industries
 
 [![Profile views](https://komarev.com/ghpvc/?username=victorbk&label=Profile%20views&color=0e75b6&style=flat)](https://github.com/VictorBK)
-![Contributions](https://img.shields.io/badge/contributions%20(all%20time)-6%2C800%2B-0e75b6?style=flat)
-![Longest streak](https://img.shields.io/badge/longest%20streak-325%20days-d73a49?style=flat)
+![Contributions](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FVictorBK%2FVictorBK%2Fmain%2Fmetrics%2Fbadge-contributions.json&style=flat)
+![Longest streak](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FVictorBK%2FVictorBK%2Fmain%2Fmetrics%2Fbadge-streak.json&style=flat)
 ![Systems](https://img.shields.io/badge/industry%20systems%20built-15%2B-2ea44f?style=flat)
 ![Sectors](https://img.shields.io/badge/sectors%20served-10-8957e5?style=flat)
 ![Live](https://img.shields.io/badge/in%20production-4%20systems-orange?style=flat)
