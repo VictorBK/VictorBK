@@ -44,7 +44,7 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
-      - name: Overview
+      - name: Overview and contribution calendar
         uses: lowlighter/metrics@latest
         with:
           filename: metrics/overview.svg
@@ -55,3 +55,5 @@ jobs:
           repositories_affiliations: owner, collaborator, organization_member
           # Count commits, pull requests and issues since joining, not the past year.
           base_indepth: yes
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year

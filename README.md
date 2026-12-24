@@ -33,12 +33,12 @@
 
 > Most of my work lives in private client repositories. The charts below come from my **full** activity, private repos included.
 
-<img align="right" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/streaks.svg" alt="All-time streaks and contributions by year" width="400"/>
-<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/overview.svg" alt="GitHub overview, all-time activity" width="400"/>
+<img align="left" src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/overview.svg" alt="GitHub overview, with a contribution calendar for the past year" width="400"/>
 <img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/languages.svg" alt="Most used languages" width="400"/>
+<img src="https://raw.githubusercontent.com/VictorBK/VictorBK/main/metrics/streaks.svg" alt="All-time streaks and contributions by year" width="400"/>
 <br clear="all"/>
 
-<sub>Commits, pull requests, issues, streaks and yearly contributions go back to February 2022, when I joined GitHub. Two things in the overview are recent only: the row of green squares (last two weeks) and "Contributed to". Languages reflect the code in my repositories today.</sub>
+<sub>The contributions calendar, with the streaks and commits per day beside it, covers the past 12 months only. Commits, pull requests, issues and everything under "All-time activity" go back to February 2022, when I joined GitHub. The row of green squares (last two weeks) and "Contributed to" are recent only. Languages reflect the code in my repositories today.</sub>
 
 ---
 
