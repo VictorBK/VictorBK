@@ -7,13 +7,16 @@ run of days with at least one contribution of any kind.
 """
 import json
 import os
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from github_api import graphql
 
 OUTPUT = "metrics/streaks.svg"
 BADGES = "metrics/badge-{}.json"
 TOP = 5
+# GitHub dates commits in their own timezone, so "today" must be local, not UTC.
+TIMEZONE = ZoneInfo("Africa/Nairobi")
 QUERY = """
 query($from: DateTime!, $to: DateTime!) {
   viewer {
@@ -139,7 +142,7 @@ def badges(days):
 
 
 def main():
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(TIMEZONE).date()
     days = collect(today)
     if not any(days.values()):
         raise SystemExit("No contribution data returned; keeping the existing chart")
